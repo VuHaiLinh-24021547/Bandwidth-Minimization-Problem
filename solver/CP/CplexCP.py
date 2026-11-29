@@ -1,4 +1,4 @@
-from __future__ import annotations
+from _future_ import annotations
 
 import time
 from typing import Dict, List, Optional, Tuple
@@ -55,6 +55,7 @@ def solve(
     solve_kwargs = {
         "agent": "local",
         "TimeLimit": solve_limit,
+        "Workers": 1,
         "LogVerbosity": "Quiet",
     }
 
