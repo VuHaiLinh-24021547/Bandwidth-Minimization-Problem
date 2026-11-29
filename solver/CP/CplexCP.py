@@ -55,6 +55,7 @@ def solve(
     solve_kwargs = {
         "agent": "local",
         "TimeLimit": solve_limit,
+        "Workers": 1,
         "LogVerbosity": "Quiet",
     }
 
