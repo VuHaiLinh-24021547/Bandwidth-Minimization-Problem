@@ -2,6 +2,8 @@
 Tài liệu/
 Tài liệu/**
 *.pdf
+ibm/
+gurobi.lic
 
 # Internal notes & plans (ignored on git)
 KE_HOACH_4_TRU_COT_ORDER_ENCODING.md
