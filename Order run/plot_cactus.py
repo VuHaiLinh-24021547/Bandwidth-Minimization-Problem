@@ -18,6 +18,8 @@ ASSETS_DIR = os.path.join(PROJECT_ROOT, "Order run", "report_assets")
 SOLVER_SPECS: List[Tuple[str, str, str, str]] = [
     ("Order IncrementalSAT", "Order_IncrementalSAT.csv", "#D62728", "o"),
     ("Order MultipleSAT", "Order_MultipleSAT.csv", "#FF7F0E", "s"),
+    ("Pairwise IncrementalSAT", "Pairwise_IncrementalSAT.csv", "#E377C2", "X"),
+    ("Pairwise MultipleSAT", "Pairwise_MultipleSAT.csv", "#17BECF", "d"),
     ("CPLEX CP", "CPLEX_CP.csv", "#1F77B4", "^"),
     ("Gurobi MIP", "Gurobi_MIP.csv", "#2CA02C", "D"),
     ("CPLEX MIP", "CPLEX_MIP.csv", "#9467BD", "v"),
@@ -74,8 +76,8 @@ def plot_cactus_optimal(out_path: str) -> None:
         )
 
     ax.set_yscale("log")
-    ax.set_xlim(0.5, 14.0)
-    ax.set_xticks(range(1, 14))
+    ax.set_xlim(0.5, 15.0)
+    ax.set_xticks(range(1, 15))
     ax.set_ylim(0.003, 180)
     ax.axhline(120, color="#444444", linestyle=":", linewidth=1.2, label="Time limit (120s)")
     ax.set_xlabel("Number of Small Instances Solved to Proven Lower Bound (BW = LB)")
@@ -127,7 +129,7 @@ def plot_solver_comparison(out_path: str) -> None:
         ax.grid(axis="x", visible=False)
 
     fig.suptitle(
-        "Average Bandwidth Comparison Across All 6 Exact Solvers (73 Instances, 120s Limit)",
+        "Average Bandwidth Comparison Across All 8 Exact Solvers (73 Instances, 120s Limit)",
         fontsize=13,
         fontweight="bold",
     )

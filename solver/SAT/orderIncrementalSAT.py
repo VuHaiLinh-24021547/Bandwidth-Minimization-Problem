@@ -13,32 +13,9 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from encoder.order import OrderEncoder
+from solver.SAT.pairwiseIncrementalSAT import get_rcm_upper_bound
 
 ADAPTIVE_LARGE_N_THRESHOLD = 250
-
-try:
-    import numpy as np
-    import scipy.sparse as sp
-    import scipy.sparse.csgraph as csg
-    HAS_SCIPY = True
-except ImportError:
-    HAS_SCIPY = False
-
-
-def get_rcm_upper_bound(n: int, edges: List[Tuple[int, int]]) -> Tuple[int, List[int]]:
-    if not HAS_SCIPY or not edges:
-        return n - 1, list(range(n))
-    try:
-        row = [u for u, v in edges]
-        col = [v for u, v in edges]
-        mat = sp.csr_matrix((np.ones(len(edges), dtype=int), (row, col)), shape=(n, n))
-        perm = csg.reverse_cuthill_mckee(mat + mat.T)
-        inv_perm = np.zeros(n, dtype=int)
-        inv_perm[perm] = np.arange(n)
-        bw = max(abs(inv_perm[u] - inv_perm[v]) for u, v in edges)
-        return int(bw), inv_perm.tolist()
-    except Exception:
-        return n - 1, list(range(n))
 
 
 def _identity_upper_bound(n: int, edges: List[Tuple[int, int]]) -> Tuple[int, List[int]]:

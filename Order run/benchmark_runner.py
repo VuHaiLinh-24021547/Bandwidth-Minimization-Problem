@@ -83,7 +83,7 @@ def _run_single_solver_in_process(
         "--single-ckpt",
         ckpt_path,
     ]
-    hard_timeout = float(time_limit) + 90.0
+    hard_timeout = float(time_limit) + 30.0
     t_wall0 = time.perf_counter()
     try:
         proc = subprocess.run(
