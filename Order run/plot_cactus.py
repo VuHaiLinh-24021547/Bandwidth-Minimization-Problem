@@ -90,8 +90,18 @@ def plot_cactus_optimal(out_path: str) -> None:
 
 
 def plot_solver_comparison(out_path: str) -> None:
-    """2-panel bar chart comparing Average Bandwidth across all 6 solvers on small & large instances."""
-    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.2))
+    """2-panel bar chart comparing Average Bandwidth across all 8 solvers on small & large instances."""
+    short_labels = {
+        "Order IncrementalSAT": "Order\nInc. SAT",
+        "Order MultipleSAT": "Order\nMul. SAT",
+        "Pairwise IncrementalSAT": "Pairwise\nInc. SAT",
+        "Pairwise MultipleSAT": "Pairwise\nMul. SAT",
+        "CPLEX CP": "CPLEX\nCP",
+        "Gurobi MIP": "Gurobi\nMIP",
+        "CPLEX MIP": "CPLEX\nMIP",
+        "OR-Tools CP-SAT": "OR-Tools\nCP-SAT",
+    }
+    fig, axes = plt.subplots(1, 2, figsize=(13.4, 5.2))
     categories = [
         ("small_instances", "Small Instances (33 Graphs, n <= 199)"),
         ("large_instances", "Large Instances (40 Graphs, 209 <= n <= 992)"),
@@ -104,12 +114,12 @@ def plot_solver_comparison(out_path: str) -> None:
         for name, fname, color, _ in SOLVER_SPECS:
             rows = _load_csv(os.path.join(OUTPUT_ROOT, cat, fname))
             solved = [int(r["bandwidth"]) for r in rows if r["bandwidth"] != ""]
-            names.append(name.replace(" ", "\n"))
+            names.append(short_labels.get(name, name.replace(" ", "\n")))
             avg_bws.append(float(np.mean(solved)) if solved else 0.0)
             colors.append(color)
 
         x = np.arange(len(names))
-        bars = ax.bar(x, avg_bws, color=colors, width=0.60, edgecolor="#222222", linewidth=0.7)
+        bars = ax.bar(x, avg_bws, color=colors, width=0.58, edgecolor="#222222", linewidth=0.7)
         for bar, val in zip(bars, avg_bws):
             ax.text(
                 bar.get_x() + bar.get_width() / 2.0,
@@ -117,12 +127,12 @@ def plot_solver_comparison(out_path: str) -> None:
                 f"{val:.1f}",
                 ha="center",
                 va="bottom",
-                fontsize=9.2,
+                fontsize=9.0,
                 fontweight="bold",
             )
 
         ax.set_xticks(x)
-        ax.set_xticklabels(names, fontsize=8.8)
+        ax.set_xticklabels(names, fontsize=8.5)
         ax.set_ylim(0, max(avg_bws) * 1.16)
         ax.set_ylabel("Average Bandwidth (lower is better)")
         ax.set_title(title)
